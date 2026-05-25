@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test File Upload</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #333;
+    }
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 4px;
+      display: none;
+    }
+    .result.success {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+    }
+    .result.error {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+    }
+    .result h3 {
+      margin-top: 0;
+    }
+    .result pre {
+      background: rgba(0,0,0,0.05);
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+    .file-info {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .supported-types {
+      background: #e7f3ff;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    .supported-types h4 {
+      margin-top: 0;
+      color: #0056b3;
+    }
+    .supported-types ul {
+      margin: 5px 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Test File Upload</h1>
+    <p class="subtitle">Test the multimodal context input upload API</p>
+
+    <form id="uploadForm">
+      <div class="form-group">
+        <label for="userId">User ID (UUID format):</label>
+        <input 
+          type="text" 
+          id="userId" 
+          name="userId" 
+          value="00000000-0000-0000-0000-000000000001" 
+          required
+          placeholder="Enter user UUID"
+        >
+        <small style="color: #666;">Use a valid UUID format (e.g., 00000000-0000-0000-0000-000000000001)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="chatId">Chat ID (UUID format):</label>
+        <input 
+          type="text" 
+          id="chatId" 
+          name="chatId" 
+          value="00000000-0000-0000-0000-000000000002" 
+          required
+          placeholder="Enter chat UUID"
+        >
+        <small style="color: #666;">Use a valid UUID format (e.g., 00000000-0000-0000-0000-000000000002)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="file">Select File:</label>
+        <input 
+          type="file" 
+          id="file" 
+          name="file" 
+          required
+          accept="image/png,image/jpeg,image/webp,image/gif,.js,.ts,.jsx,.tsx,.json,.md,.txt,.css,.html,.py,.java,.go,.rs"
+        >
+        <div id="fileInfo" class="file-info" style="display: none;"></div>
+      </div>
+
+      <button type="submit" id="submitBtn">Upload File</button>
+    </form>
+
+    <div id="result" class="result"></div>
+
+    <div class="supported-types">
+      <h4>📋 Supported File Types</h4>
+      <strong>Images (max 10MB):</strong>
+      <ul>
+        <li>PNG, JPEG, WEBP, GIF</li>
+        <li>Stored in Cloudinary (25GB free)</li>
+      </ul>
+      <strong>Code Files (max 500KB):</strong>
+      <ul>
+        <li>JavaScript, TypeScript, JSON, Markdown, CSS, HTML</li>
+        <li>Python, Java, Go, Rust</li>
+        <li>Stored in Supabase Storage (1GB free)</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const fileInput = document.getElementById('file');
+    const fileInfo = document.getElementById('fileInfo');
+    const result = document.getElementById('result');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Show file info when selected
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+        const isImage = file.type.startsWith('image/');
+        const maxSize = isImage ? 10 : 0.5;
+        
+        fileInfo.style.display = 'block';
+        fileInfo.innerHTML = `
+          <strong>Selected:</strong> ${file.name}<br>
+          <strong>Type:</strong> ${file.type}<br>
+          <strong>Size:</strong> ${sizeMB} MB ${sizeMB > maxSize ? '⚠️ Too large!' : '✓'}<br>
+          <strong>Storage:</strong> ${isImage ? 'Cloudinary' : 'Supabase Storage'}
+        `;
+      }
+    });
+
+    // Handle form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+      
+      // Disable button and show loading
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Uploading...';
+      result.style.display = 'none';
+
+      try {
+        const response = await fetch('/api/attachments/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          result.className = 'result success';
+          result.style.display = 'block';
+          result.innerHTML = `
+            <h3>✅ Upload Successful!</h3>
+            <p><strong>File:</strong> ${data.attachment.fileName}</p>
+            <p><strong>Type:</strong> ${data.attachment.fileType}</p>
+            <p><strong>Size:</strong> ${(data.attachment.fileSize / 1024).toFixed(2)} KB</p>
+            <p><strong>Storage:</strong> ${data.attachment.storageProvider}</p>
+            ${data.attachment.thumbnailUrl ? `<p><strong>Thumbnail:</strong> <a href="${data.attachment.thumbnailUrl}" target="_blank">View</a></p>` : ''}
+            <p><strong>URL:</strong> <a href="${data.attachment.signedUrl}" target="_blank">View File</a></p>
+            ${data.attachment.tokenCount ? `<p><strong>Tokens:</strong> ${data.attachment.tokenCount}</p>` : ''}
+            <details>
+              <summary>Full Response</summary>
+              <pre>${JSON.stringify(data, null, 2)}</pre>
+            </details>
+          `;
+        } else {
+          throw new Error(data.error || 'Upload failed');
+        }
+      } catch (error) {
+        result.className = 'result error';
+        result.style.display = 'block';
+        result.innerHTML = `
+          <h3>❌ Upload Failed</h3>
+          <p>${error.message}</p>
+        `;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Upload File';
+      }
+    });
+  </script>
+</body>
+</html>

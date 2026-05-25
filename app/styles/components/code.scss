@@ -1,0 +1,79 @@
+.actions .shiki {
+  background-color: var(--bolt-elements-actions-code-background) !important;
+}
+
+.shiki {
+  &:not(:has(.actions), .actions *) {
+    background-color: var(--bolt-elements-messages-code-background) !important;
+  }
+  
+  /* Dynamic width - follow container */
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow-x: hidden !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  word-break: break-all !important;
+  white-space: pre-wrap !important;
+  
+  pre {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow-x: hidden !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    word-break: break-all !important;
+    white-space: pre-wrap !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    
+    code {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      overflow-x: hidden !important;
+      overflow-wrap: break-word !important;
+      word-wrap: break-word !important;
+      word-break: break-all !important;
+      white-space: pre-wrap !important;
+    }
+  }
+}
+
+/* Additional overflow protection for all code elements in chat */
+.MarkdownContent {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  
+  pre {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    
+    code {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+  }
+  
+  /* Inline code should wrap */
+  code:not(pre code) {
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+}

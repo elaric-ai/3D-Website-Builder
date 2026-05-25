@@ -1,0 +1,31 @@
+@media (max-width: 480px) {
+  .headerNavMenu {
+    font-size: 10px !important;
+    gap: 2px !important;
+  }
+
+  .headerNavMenu a {
+    font-size: 10px !important;
+    padding: 0 2px !important;
+  }
+
+  .headerLogo {
+    height: 20px !important;
+    transform: scale(0.8) !important;
+  }
+
+  .headerLogoBtn {
+    padding: 2px !important;
+  }
+
+  .headerLogoBtn svg {
+    font-size: 12px !important;
+  }
+
+  .headerPadding {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+}

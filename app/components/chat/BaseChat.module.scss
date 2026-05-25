@@ -1,0 +1,194 @@
+.BaseChat {
+  &[data-chat-visible='false'] {
+    --workbench-inner-width: 100%;
+    --workbench-left: 0;
+
+    .Chat {
+      --at-apply: bolt-ease-cubic-bezier;
+      transition-property: transform, opacity;
+      transition-duration: 0.3s;
+      will-change: transform, opacity;
+      transform: translateX(-50%);
+      opacity: 0;
+    }
+  }
+}
+
+.Chat {
+  opacity: 1;
+}
+
+/* Safari-specific fix: prevent chat content from overflowing panel boundaries.
+   Safari does not clip overflow on flex children the same way Chrome/Firefox do.
+   `overflow: clip` on the panel container tells Safari to hard-clip at the boundary. */
+@supports (-webkit-hyphens: none) {
+  .BaseChat {
+    /* Clip overflow at the root so chat text can't bleed into the preview panel */
+    overflow: clip;
+    overflow-x: hidden;
+  }
+  
+  /* Prevent horizontal scroll in all scroll containers */
+  :global {
+    [data-panel] {
+      overflow-x: hidden !important;
+    }
+  }
+}
+
+/* Hide scrollbar utility */
+:global {
+  .scrollbar-hide {
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  /* Swiper Coverflow Custom Styling */
+  .mySwiper {
+    padding: 40px 0 60px 0;
+  }
+  
+  .mySwiper .swiper-slide {
+    transition: all 0.3s ease;
+  }
+  
+  /* Non-active slides (edge cards) - smaller and faded */
+  .mySwiper .swiper-slide:not(.swiper-slide-active) {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+  
+  /* Active slide (center card) - larger and prominent */
+  .mySwiper .swiper-slide-active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 10;
+  }
+  
+  /* Adjacent slides */
+  .mySwiper .swiper-slide-prev,
+  .mySwiper .swiper-slide-next {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+}
+
+/* Voice Toggle Button Styles */
+:global {
+  .voice-toggle {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bolt-elements-bg-depth-2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bolt-elements-textSecondary);
+    
+    &:hover:not(:disabled) {
+      background: var(--bolt-elements-bg-depth-3);
+      color: var(--bolt-elements-textPrimary);
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+  
+  .voice-toggle--inactive {
+    /* Default state */
+  }
+  
+  .voice-toggle--listening {
+    background: #ef4444;
+    color: white;
+    animation: voicePulse 1.5s ease-in-out infinite;
+    
+    &:hover:not(:disabled) {
+      background: #dc2626;
+    }
+  }
+  
+  .voice-toggle--processing {
+    background: var(--bolt-elements-button-primary-background);
+    color: var(--bolt-elements-button-primary-text);
+  }
+  
+  .voice-toggle--speaking {
+    background: var(--bolt-elements-button-primary-background);
+    color: var(--bolt-elements-button-primary-text);
+    animation: voiceSpeaking 0.8s ease-in-out infinite;
+  }
+
+  @keyframes voicePulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes voiceSpeaking {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+}
+
+
+/* Media query for 375px screens (iPhone SE, small phones) */
+@media (max-width: 375px) {
+  :global {
+    #intro {
+      margin-top: 8vh !important;
+    }
+    
+    #intro-heading {
+      font-size: 1.875rem !important; /* text-3xl equivalent */
+      margin-bottom: 0.25rem !important;
+    }
+    
+    #intro-heading span {
+      font-size: 1.5rem !important; /* text-2xl equivalent */
+    }
+    
+    .badge {
+      margin-bottom: 0.5rem !important;
+    }
+    
+    .badge span {
+      padding: 0.25rem 0.75rem !important;
+      font-size: 0.75rem !important;
+    }
+  }
+}
+
+/* Mobile landing page: prompt box centered below the hero text */
+@media (max-width: 767px) {
+  :global {
+    .mobile-prompt-center {
+      position: relative !important;
+      width: 100% !important;
+      padding: 0 1rem !important;
+      margin-top: 1.5rem !important;
+      z-index: 10 !important;
+    }
+  }
+}

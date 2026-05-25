@@ -1,0 +1,11 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "elaric-ai-app"
+compatibility_flags = ["nodejs_compat_v2"]
+compatibility_date = "2024-07-01"
+pages_build_output_dir = "./build/client"
+
+# Development environment variables
+[vars]
+# Note: Sensitive keys should be set as secrets in production
+# For development, these will be loaded from .env.local
+# In production, use: wrangler secret put SUPABASE_SERVICE_ROLE_KEY

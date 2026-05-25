@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "docs-sandpack": {
+      "source": "reactjs/react.dev",
+      "sourceType": "github",
+      "computedHash": "ee27a57840bc95d56d200688c06c1f12a00e2ddc70fedaf354cb1f7ddc50ef8a"
+    }
+  }
+}
